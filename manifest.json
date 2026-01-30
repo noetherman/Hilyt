@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "Highlyter",
+    "version": "1.0",
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "commands": {
+        "HIGHLIGHT_IN_YELLOW": {
+            "suggested_key": {
+                "default": "Alt+M"
+            },
+            "description": "Highlight selected text in yellow"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "content.css"
+            ]
+        }
+    ]
+}
